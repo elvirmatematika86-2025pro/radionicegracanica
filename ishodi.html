@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ishodi – Osnovna škola</title>
+  <link rel="stylesheet" href="style.css">
+<!-- jsPDF UMD biblioteka -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- Tvoj JavaScript fajl (nakon jsPDF i obavezno sa defer) -->
+<script src="script.js" defer></script>
+
+
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">Ishodi</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Početna</a></li>
+    <li><a href="planovi.html">Planovi</a></li>
+    <li><a href="zadaci.html">Zadaci</a></li>
+    <li><a href="upload.html">Pošalji ishode</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <h1>🎓 Ishodi učenja – Informatika (5,6,7,8 i 9. razred)</h1>
+  <p>Prikaz službenih kurikuluma po razredima. Na kraju stranice možete unijeti vlastite ishode putem obrasca.</p>
+
+  <!-- 5. RAZRED -->
+  <h2>📘 5. razred</h2>
+  <table>
+    <thead>
+      <tr><th>Oblast</th><th>Oznaka</th><th>Ishod</th></tr>
+    </thead>
+    <tbody>
+      <tr><td rowspan="5">A – IKT</td><td>A.5.1</td><td>Razlikuje podatak, informaciju i znanje</td></tr>
+      <tr><td>A.5.2</td><td>Prepoznaje vanjske dijelove računara</td></tr>
+      <tr><td>A.5.3</td><td>Organizuje datoteke i foldere</td></tr>
+      <tr><td>A.5.4</td><td>Kreira crteže i slike</td></tr>
+      <tr><td>A.5.5</td><td>Uređuje tekstualni dokument</td></tr>
+
+      <tr><td rowspan="3">B – Programiranje</td><td>B.5.1</td><td>Rješava zadatke bez računara</td></tr>
+      <tr><td>B.5.2</td><td>Prepoznaje algoritamske strukture</td></tr>
+      <tr><td>B.5.3</td><td>Kreira Scratch programe</td></tr>
+
+      <tr><td rowspan="3">C – Digitalno društvo</td><td>C.5.1</td><td>Koristi internet informacije</td></tr>
+      <tr><td>C.5.2</td><td>Pravila ponašanja na internetu</td></tr>
+      <tr><td>C.5.3</td><td>Poštuje digitalnu pristojnost</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 6. RAZRED -->
+  <h2>📗 6. razred</h2>
+  <table>
+    <thead>
+      <tr><th>Oblast</th><th>Oznaka</th><th>Ishod</th></tr>
+    </thead>
+    <tbody>
+      <tr><td rowspan="4">A – IKT</td><td>A.6.1</td><td>Razlikuje hardver i softver</td></tr>
+      <tr><td>A.6.2</td><td>Primjenjuje osnovne funkcije operativnog sistema</td></tr>
+      <tr><td>A.6.3</td><td>Koristi osnovne alate za obradu teksta</td></tr>
+      <tr><td>A.6.4</td><td>Primjenjuje alate za obradu slika i crteža</td></tr>
+
+      <tr><td rowspan="3">B – Programiranje</td><td>B.6.1</td><td>Razlikuje sekvencu, grananje i petlju</td></tr>
+      <tr><td>B.6.2</td><td>Kreira programe u Scratch-u koristeći grananja</td></tr>
+      <tr><td>B.6.3</td><td>Analizira jednostavne algoritme</td></tr>
+
+      <tr><td rowspan="3">C – Digitalno društvo</td><td>C.6.1</td><td>Poštuje autorska prava</td></tr>
+      <tr><td>C.6.2</td><td>Identificira lažne informacije</td></tr>
+      <tr><td>C.6.3</td><td>Koristi internet odgovorno i sigurno</td></tr>
+    </tbody>
+  </table>
+<h2>📘 7. razred</h2>
+<table>
+  <thead>
+    <tr><th>Oblast</th><th>Oznaka</th><th>Ishod</th></tr>
+  </thead>
+  <tbody>
+    <!-- A -->
+    <tr><td rowspan="4">A – IKT</td><td>A.7.1</td><td>Analizira osnovne karakteristike digitalnih uređaja</td></tr>
+    <tr><td>A.7.2</td><td>Upoređuje funkcije softverskih aplikacija</td></tr>
+    <tr><td>A.7.3</td><td>Koristi alate za izradu multimedijalnih prezentacija</td></tr>
+    <tr><td>A.7.4</td><td>Primjenjuje rad u oblaku za saradnju i razmjenu podataka</td></tr>
+
+    <!-- B -->
+    <tr><td rowspan="3">B – Programiranje</td><td>B.7.1</td><td>Razlikuje promjenljive, petlje i grananja</td></tr>
+    <tr><td>B.7.2</td><td>Piše i testira programe u vizualnom programskom jeziku</td></tr>
+    <tr><td>B.7.3</td><td>Identifikuje i ispravlja greške u kodu</td></tr>
+
+    <!-- C -->
+    <tr><td rowspan="3">C – Digitalno društvo</td><td>C.7.1</td><td>Analizira utjecaj digitalnih medija na društvo</td></tr>
+    <tr><td>C.7.2</td><td>Prepoznaje oblike digitalnog nasilja i način prijave</td></tr>
+    <tr><td>C.7.3</td><td>Primjenjuje digitalne alate za odgovorno učešće u zajednici</td></tr>
+  </tbody>
+</table>
+<h2>📗 8. razred</h2>
+<table>
+  <thead>
+    <tr><th>Oblast</th><th>Oznaka</th><th>Ishod</th></tr>
+  </thead>
+  <tbody>
+    <!-- A -->
+    <tr><td rowspan="3">A – IKT</td><td>A.8.1</td><td>Objašnjava osnovne principe funkcionisanja računarskih mreža</td></tr>
+    <tr><td>A.8.2</td><td>Koristi alate za upravljanje datotekama u mrežnom okruženju</td></tr>
+    <tr><td>A.8.3</td><td>Planira i izrađuje digitalne postere i grafički sadržaj</td></tr>
+
+    <!-- B -->
+    <tr><td rowspan="3">B – Programiranje</td><td>B.8.1</td><td>Koristi promjenljive i uslovne izraze u programiranju</td></tr>
+    <tr><td>B.8.2</td><td>Piše algoritme koristeći pseudokod ili blokovski jezik</td></tr>
+    <tr><td>B.8.3</td><td>Kreira projekte s interaktivnim elementima (igre, kvizovi)</td></tr>
+
+    <!-- C -->
+    <tr><td rowspan="3">C – Digitalno društvo</td><td>C.8.1</td><td>Procjenjuje sigurnost lozinki i postavki privatnosti</td></tr>
+    <tr><td>C.8.2</td><td>Objašnjava osnovna digitalna prava i obaveze korisnika</td></tr>
+    <tr><td>C.8.3</td><td>Analizira utjecaj digitalnih alata na lični razvoj i obrazovanje</td></tr>
+  </tbody>
+</table>
+<h2>📕 9. razred</h2>
+<table>
+  <thead>
+    <tr><th>Oblast</th><th>Oznaka</th><th>Ishod</th></tr>
+  </thead>
+  <tbody>
+    <!-- A -->
+    <tr><td rowspan="4">A – IKT</td><td>A.9.1</td><td>Opisuje komponente informacionog sistema</td></tr>
+    <tr><td>A.9.2</td><td>Koristi baze podataka i tabele za organizaciju informacija</td></tr>
+    <tr><td>A.9.3</td><td>Primjenjuje pravila digitalne sigurnosti pri razmjeni podataka</td></tr>
+    <tr><td>A.9.4</td><td>Samostalno planira digitalni projekat</td></tr>
+
+    <!-- B -->
+    <tr><td rowspan="3">B – Programiranje</td><td>B.9.1</td><td>Razlikuje strukture podataka i koristi ih u rješenjima</td></tr>
+    <tr><td>B.9.2</td><td>Razvija aplikacije u tekstualnom jeziku (npr. Python)</td></tr>
+    <tr><td>B.9.3</td><td>Dokumentuje i testira programska rješenja</td></tr>
+
+    <!-- C -->
+    <tr><td rowspan="3">C – Digitalno društvo</td><td>C.9.1</td><td>Diskutuje o etici i sigurnosti u digitalnom okruženju</td></tr>
+    <tr><td>C.9.2</td><td>Kritički vrednuje informacije na internetu</td></tr>
+    <tr><td>C.9.3</td><td>Koristi digitalne resurse za planiranje karijere</td></tr>
+  </tbody>
+</table>
+<!-- 🔹 HTML: Generator Ishoda -->
+<h2>🧠 Automatski generiši ishod</h2>
+<p>Ispuni polja ispod i klikni dugme. Tvoj ishod će biti automatski formulisan.</p>
+
+<div class="ishod-generator">
+  <label for="aktivnost">🔹 Aktivnost (glagol + sadržaj):</label>
+  <input type="text" id="aktivnost" placeholder="npr. koristi Scratch">
+
+  <label for="cilj">🔹 Cilj aktivnosti:</label>
+  <input type="text" id="cilj" placeholder="npr. kreira interaktivnu igru">
+
+  <label for="kontekst">🔹 Kontekst ili alat:</label>
+  <input type="text" id="kontekst" placeholder="npr. kroz blokovsko programiranje">
+
+  <button onclick="generisiIshod()" class="btn" style="margin-top: 15px;">✨ Generiši ishod</button>
+
+  <textarea id="generisaniIshod" rows="3" readonly placeholder="Tvoj generisani ishod će se pojaviti ovdje..."></textarea>
+</div>
+
+<!-- Dugmad ispod -->
+<div style="margin-top: 20px;">
+  <button onclick="generisiPDFIzGenerisanog()" class="btn">🖨 Izvezi generisani ishod u PDF</button>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSc6FTt-AK5dpIHNEjNCEaOpIlVTzCmf3tkrP0hS58SAD6TtIw/viewform" 
+     target="_blank" class="btn" style="margin-left: 15px;">📤 Pošalji u obrazac</a>
+</div>
+
+
+  <!-- GOOGLE FORMA -->
+ 
+  <h2>📤 Pošalji vlastite ishode</h2>
+<p>Dodaj svoje ishode kroz obrazac ispod. Sve će automatski biti sačuvano u evidenciji radionice.</p>
+
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSc6FTt-AK5dpIHNEjNCEaOpIlVTzCmf3tkrP0hS58SAD6TtIw/viewform?embedded=true"
+        width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" loading="lazy"
+        style="border-radius: 10px; border: 2px solid #00c3ff; background-color: #f2f2f2;">
+  Učitavanje obrasca...
+</iframe>
+
+
+</div>
+
+<footer>
+  &copy; 2025 Elvir Čajić | Radionica „IKT u obrazovanju“
+</footer>
+
+</body>
+</html>

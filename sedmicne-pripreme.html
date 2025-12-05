@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📅 Sedmične pripreme</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #f9f9f9, #e0f7fa);
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      color: #00796b;
+    }
+    form {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 900px;
+      margin: auto;
+    }
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    textarea {
+      resize: vertical;
+    }
+    button {
+      background-color: #00796b;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #004d40;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 30px;
+    }
+    th, td {
+      border: 1px solid #999;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #b2dfdb;
+    }
+    #rezultat-plan {
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>📅 Sedmični plan nastave</h1>
+
+<form id="forma-sedmicni">
+  <label>Razred:</label>
+  <input type="text" id="razred" placeholder="npr. 6. razred" required />
+
+  <label>Ime nastavnika:</label>
+  <input type="text" id="nastavnik" placeholder="npr. Mirza Softić" required />
+
+  <label>Mjesec:</label>
+  <input type="text" id="mjesec" placeholder="npr. Decembar" required />
+
+  <label>Unesi sedmice (svaku odvoji praznim redom):</label>
+  <textarea id="sedmice" rows="10" placeholder="Sedmica 1: Tema, jedinica, ishod, metode..."></textarea>
+
+  <button type="button" onclick="generisiSedmicniPlan()">✨ Generiši sedmični plan</button>
+  <button type="button" onclick="izveziSedmicniPDF()">🖨 Izvezi u PDF</button>
+</form>
+
+<div id="rezultat-plan"></div>
+
+<script>
+function generisiSedmicniPlan() {
+  const razred = document.getElementById("razred").value.trim();
+  const nastavnik = document.getElementById("nastavnik").value.trim();
+  const mjesec = document.getElementById("mjesec").value.trim();
+  const sedmiceText = document.getElementById("sedmice").value.trim();
+
+  if (!razred || !nastavnik || !mjesec || !sedmiceText) {
+    alert("Molimo popunite sva polja.");
+    return;
+  }
+
+  const sedmice = sedmiceText.split(/\n\s*\n/); // prazna linija razdvaja sedmice
+
+  let html = `<h2>📘 Sedmični plan za ${mjesec}</h2>`;
+  html += `<p><strong>Razred:</strong> ${razred}<br>`;
+  html += `<strong>Nastavnik:</strong> ${nastavnik}</p>`;
+  html += `<table><thead>
+    <tr>
+      <th>Sedmica</th>
+      <th>Sadržaj</th>
+    </tr>
+  </thead><tbody>`;
+
+  sedmice.forEach((tekst, index) => {
+    html += `<tr>
+      <td>${index + 1}. sedmica</td>
+      <td>${tekst.replace(/\n/g, "<br>")}</td>
+    </tr>`;
+  });
+
+  html += `</tbody></table>`;
+  document.getElementById("rezultat-plan").innerHTML = html;
+}
+
+async function izveziSedmicniPDF() {
+  const element = document.getElementById("rezultat-plan");
+  if (!element.innerText.trim()) {
+    alert("Prvo generiši plan.");
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+
+  const linije = element.innerText.split("\n");
+  let y = 10;
+
+  doc.setFont("Times", "Normal");
+  doc.setFontSize(12);
+
+  linije.forEach(line => {
+    if (y > 280) {
+      doc.addPage();
+      y = 10;
+    }
+    doc.text(line, 10, y);
+    y += 7;
+  });
+
+  doc.save("sedmicni-plan.pdf");
+}
+</script>
+
+</body>
+</html>

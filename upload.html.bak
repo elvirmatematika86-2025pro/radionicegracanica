@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <title>Unos zadatka – Preusmjeravanje na Google Form</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 40px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-top: 5px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #1a4d7a;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #123655;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📤 Unesi svoje podatke i zadatak</h2>
+
+  <form onsubmit="posaljiNaFormu(); return false;">
+    <label for="ime">Ime i prezime:</label>
+    <input type="text" id="ime" required>
+
+    <label for="zadatak">Tvoj zadatak ili ishod učenja:</label>
+    <textarea id="zadatak" rows="6" required></textarea>
+
+    <button type="submit">➡️ Pošalji na Google Formu</button>
+  </form>
+
+  <script>
+    function posaljiNaFormu() {
+      const ime = encodeURIComponent(document.getElementById("ime").value.trim());
+      const zadatak = encodeURIComponent(document.getElementById("zadatak").value.trim());
+
+      if (!ime || !zadatak) {
+        alert("Popuni sva polja.");
+        return;
+      }
+
+      // 🔁 Ovdje upiši svoju pravu Google Formu sa tačnim ENTRY ID-jevima!
+      const formLink = "https://docs.google.com/forms/d/e/1FAIpQLScEGxxxxxxY12345ABC/viewform";
+
+      const entryImePrezime = "entry.1234567890";  // <- zamijeni sa svojim ID-om
+      const entryZadatak = "entry.0987654321";     // <- zamijeni sa svojim ID-om
+
+      const fullURL = `${formLink}?usp=pp_url&${entryImePrezime}=${ime}&${entryZadatak}=${zadatak}`;
+
+      window.open(fullURL, "_blank");
+    }
+  </script>
+
+</body>
+</html>

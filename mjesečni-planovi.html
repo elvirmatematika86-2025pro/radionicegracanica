@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <title>Mjesečni plan</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input, textarea, select, button { margin: 5px 0; width: 100%; padding: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #999; padding: 8px; text-align: left; }
+    th { background-color: #eee; }
+    .red { margin-bottom: 10px; border-bottom: 1px dashed #ccc; padding-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+<h2>📅 Kreiraj mjesečni plan</h2>
+
+<label>Ime i prezime nastavnika:
+  <input type="text" id="ime-nastavnika">
+</label>
+
+<label>Razred:
+  <input type="text" id="razred" placeholder="npr. 5.b">
+</label>
+
+<label>Mjesec:
+  <input type="text" id="mjesec" placeholder="npr. Decembar">
+</label>
+
+<div id="redovi-container"></div>
+
+<button onclick="dodajRed()">➕ Dodaj novu sedmicu</button>
+<button onclick="generisiPlan()">✨ Generiši mjesečni plan</button>
+<button onclick="izveziPDF()">🖨 Izvezi u PDF</button>
+
+<div id="plan-output"></div>
+
+<script>
+let brojac = 0;
+
+function dodajRed() {
+  brojac++;
+  const container = document.getElementById('redovi-container');
+  const red = document.createElement('div');
+  red.className = 'red';
+  red.innerHTML = `
+    <strong>📚 Sedmica ${brojac}</strong><br>
+    <label>Datum (npr. 4.12 - 8.12):<input type="text" class="datum"></label>
+    <label>Nastavna tema:<input type="text" class="tema"></label>
+    <label>Ishodi učenja:<textarea class="ishod"></textarea></label>
+    <label>Metode i sredstva:<textarea class="metode"></textarea></label>
+  `;
+  container.appendChild(red);
+}
+
+function generisiPlan() {
+  const nastavnik = document.getElementById('ime-nastavnika').value.trim();
+  const razred = document.getElementById('razred').value.trim();
+  const mjesec = document.getElementById('mjesec').value.trim();
+
+  if (!nastavnik || !razred || !mjesec) {
+    alert("Unesi sve osnovne podatke.");
+    return;
+  }
+
+  let html = `
+    <h3>📘 Mjesečni operativni plan – ${mjesec}</h3>
+    <p><strong>Nastavnik:</strong> ${nastavnik}<br>
+    <strong>Razred:</strong> ${razred}</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Sedmica i datum</th>
+          <th>Nastavna tema</th>
+          <th>Ishodi učenja</th>
+          <th>Metode i sredstva</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+
+  const redovi = document.querySelectorAll('.red');
+  if (redovi.length === 0) {
+    alert("Dodaj bar jednu sedmicu!");
+    return;
+  }
+
+  redovi.forEach(red => {
+    const datum = red.querySelector('.datum').value;
+    const tema = red.querySelector('.tema').value;
+    const ishod = red.querySelector('.ishod').value;
+    const metode = red.querySelector('.metode').value;
+
+    html += `
+      <tr>
+        <td>${datum}</td>
+        <td>${tema}</td>
+        <td>${ishod}</td>
+        <td>${metode}</td>
+      </tr>
+    `;
+  });
+
+  html += `
+      </tbody>
+    </table>
+  `;
+
+  document.getElementById('plan-output').innerHTML = html;
+}
+
+async function izveziPDF() {
+  const { jsPDF } = window.jspdf;
+  const element = document.getElementById("plan-output");
+  if (!element.innerText.trim()) {
+    alert("Prvo generiši plan!");
+    return;
+  }
+
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  const linije = element.innerText.split("\n");
+  let y = 10;
+
+  doc.setFontSize(12);
+  linije.forEach(line => {
+    if (y > 280) {
+      doc.addPage();
+      y = 10;
+    }
+    doc.text(line, 10, y);
+    y += 7;
+  });
+
+  doc.save("mjesecni-plan.pdf");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <title>📝 Dnevna priprema časa</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f5f5;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 900px;
+      margin: auto;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    button {
+      background-color: #2c3e50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #1a242f;
+    }
+
+    #pregled {
+      background: white;
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .podnaslov {
+      font-weight: bold;
+      margin-top: 20px;
+      color: #2c3e50;
+    }
+
+    pre {
+      background: #f0f0f0;
+      padding: 10px;
+      border-radius: 4px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+<h1>📝 Dnevna priprema časa</h1>
+
+<form id="forma-priprema">
+  <label>Nastavnik:</label>
+  <input type="text" id="nastavnik" required>
+
+  <label>Škola:</label>
+  <input type="text" id="skola" required>
+
+  <label>Predmet:</label>
+  <input type="text" id="predmet" required>
+
+  <label>Razred:</label>
+  <input type="text" id="razred" required>
+
+  <label>Datum:</label>
+  <input type="date" id="datum" required>
+
+  <label>Naziv časa:</label>
+  <input type="text" id="naziv" required>
+
+  <label>Ciljevi i ishodi učenja:</label>
+  <textarea id="ishodi" rows="3"></textarea>
+
+  <label>Zadaci časa:</label>
+  <textarea id="zadaci" rows="3"></textarea>
+
+  <label>Korelacija sa predmetima:</label>
+  <textarea id="korelacija" rows="2"></textarea>
+
+  <label>Metode i oblici rada:</label>
+  <textarea id="metode" rows="2"></textarea>
+
+  <label>Uvodni dio časa:</label>
+  <textarea id="uvod" rows="2"></textarea>
+
+  <label>Glavni dio časa:</label>
+  <textarea id="glavni" rows="3"></textarea>
+
+  <label>Završni dio časa:</label>
+  <textarea id="zavrsni" rows="2"></textarea>
+
+  <label>Izgled školske table:</label>
+  <textarea id="tabla" rows="3"></textarea>
+
+  <button type="button" onclick="generisiPripremu()">✨ Prikaži pripremu</button>
+  <button type="button" onclick="izveziPDF()">🖨 Izvezi kao PDF</button>
+</form>
+
+<div id="pregled"></div>
+
+<script>
+function generisiPripremu() {
+  const podaci = {
+    nastavnik: document.getElementById("nastavnik").value,
+    skola: document.getElementById("skola").value,
+    predmet: document.getElementById("predmet").value,
+    razred: document.getElementById("razred").value,
+    datum: document.getElementById("datum").value,
+    naziv: document.getElementById("naziv").value,
+    ishodi: document.getElementById("ishodi").value,
+    zadaci: document.getElementById("zadaci").value,
+    korelacija: document.getElementById("korelacija").value,
+    metode: document.getElementById("metode").value,
+    uvod: document.getElementById("uvod").value,
+    glavni: document.getElementById("glavni").value,
+    zavrsni: document.getElementById("zavrsni").value,
+    tabla: document.getElementById("tabla").value,
+  };
+
+  let html = `
+    <div>
+      <p><strong>📘 Nastavnik:</strong> ${podaci.nastavnik}</p>
+      <p><strong>🏫 Škola:</strong> ${podaci.skola}</p>
+      <p><strong>📚 Predmet:</strong> ${podaci.predmet}</p>
+      <p><strong>👨‍🏫 Razred:</strong> ${podaci.razred}</p>
+      <p><strong>📅 Datum:</strong> ${podaci.datum}</p>
+      <p><strong>📝 Naziv časa:</strong> ${podaci.naziv}</p>
+
+      <div class="podnaslov">🎯 Ciljevi i ishodi:</div>
+      <pre>${podaci.ishodi}</pre>
+
+      <div class="podnaslov">✅ Zadaci časa:</div>
+      <pre>${podaci.zadaci}</pre>
+
+      <div class="podnaslov">🔗 Korelacija sa predmetima:</div>
+      <pre>${podaci.korelacija}</pre>
+
+      <div class="podnaslov">🧠 Metode i oblici rada:</div>
+      <pre>${podaci.metode}</pre>
+
+      <div class="podnaslov">🔹 Uvodni dio:</div>
+      <pre>${podaci.uvod}</pre>
+
+      <div class="podnaslov">🔸 Glavni dio:</div>
+      <pre>${podaci.glavni}</pre>
+
+      <div class="podnaslov">🔚 Završni dio:</div>
+      <pre>${podaci.zavrsni}</pre>
+
+      <div class="podnaslov">🧾 Izgled školske table:</div>
+      <pre>${podaci.tabla}</pre>
+
+      <br><p><strong>✍️ Potpis nastavnika:</strong> ______________________</p>
+      <p><strong>📜 Potpis direktora:</strong> ______________________</p>
+    </div>
+  `;
+
+  document.getElementById("pregled").innerHTML = html;
+}
+
+async function izveziPDF() {
+  const element = document.getElementById("pregled");
+  if (!element.innerText.trim()) {
+    alert("Prvo generiši pripremu!");
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+
+  const linije = element.innerText.split("\n");
+  let y = 10;
+
+  doc.setFont("Times", "Normal");
+  doc.setFontSize(12);
+
+  linije.forEach(line => {
+    if (y > 280) {
+      doc.addPage();
+      y = 10;
+    }
+    doc.text(line, 10, y);
+    y += 7;
+  });
+
+  doc.save("dnevna-priprema.pdf");
+}
+</script>
+
+</body>
+</html>

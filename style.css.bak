@@ -1,0 +1,525 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #0c1b2b;
+  color: #eaf2f8;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1c2d3c;
+  padding: 12px 30px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #00d9ff;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+#clock {
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.marquee {
+  background-color: #260000;
+  color: #ff4f4f;
+  font-weight: bold;
+  padding: 8px 0;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.hero {
+  padding: 80px 30px;
+  background: linear-gradient(to bottom, #0e1f3a, #0f253c);
+  text-align: center;
+  position: relative;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  color: #00d9ff;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 20px auto;
+  color: #c0d6e4;
+}
+
+.btn-container {
+  margin-top: 30px;
+}
+
+.btn {
+  background-color: #00c3ff;
+  padding: 12px 25px;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  margin-right: 15px;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #0099cc;
+}
+
+.btn.secondary {
+  background-color: #10d49b;
+}
+
+.btn.secondary:hover {
+  background-color: #0cb087;
+}
+
+.voditelj-info {
+  margin-top: 40px;
+  background: rgba(255,255,255,0.08);
+  padding: 10px 20px;
+  border-radius: 10px;
+  display: inline-block;
+}
+
+/* Analitika kutija */
+.analytics-box {
+  position: absolute;
+  top: 50px;
+  right: 30px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 20px;
+  width: 220px;
+}
+
+.analytic-item {
+  margin-bottom: 15px;
+  color: #eaf2f8;
+  font-size: 0.95rem;
+}
+
+.analytic-item strong {
+  display: block;
+  font-size: 1.2rem;
+  margin-top: 5px;
+}
+
+/* Sekcija */
+.section {
+  padding: 60px 30px;
+  text-align: center;
+}
+
+.section.dark {
+  background-color: #102535;
+}
+
+/* Chatbox */
+.chatbox {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 300px;
+  background-color: #1c2d3c;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  color: white;
+  z-index: 999;
+}
+
+.chat-header {
+  background-color: #00c3ff;
+  color: #000;
+  padding: 10px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  font-weight: bold;
+}
+
+.chat-body {
+  padding: 15px;
+  font-size: 0.9rem;
+}
+
+.chat-input {
+  display: flex;
+  padding: 10px;
+  gap: 10px;
+  background-color: #182c3a;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 6px;
+  border: none;
+  border-radius: 4px;
+}
+
+.chat-input button {
+  background-color: #00c3ff;
+  border: none;
+  padding: 6px 12px;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+footer {
+  padding: 30px;
+  background-color: #0f1e2b;
+  text-align: center;
+  color: #bbb;
+  font-size: 0.9rem;
+}
+.unos-forme {
+  background-color: #132b40;
+  padding: 25px;
+  border-radius: 10px;
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.unos-forme input,
+.unos-forme select,
+.unos-forme textarea {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  font-size: 1rem;
+}
+
+#customTable {
+  margin-top: 30px;
+  background-color: #142c44;
+  border-radius: 10px;
+}
+
+#customTable td, #customTable th {
+  padding: 12px;
+}
+.ishod-generator {
+  background-color: #132b40;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ishod-generator input,
+.ishod-generator textarea {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  font-size: 1rem;
+}
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+details {
+  background: #0d1b2a;
+  color: #f0f0f0;
+  border: 1px solid #1e3a5c;
+  border-radius: 5px;
+  padding: 10px;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+summary {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+ul li {
+  margin-left: 20px;
+  margin-top: 5px;
+}
+
+.mt {
+  margin-top: 50px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: left;
+  font-size: 15px;
+}
+
+th {
+  background-color: #003049;
+  color: #32574a;
+}
+
+h3 {
+  margin-top: 40px;
+  color: #32574a;
+}
+#izvoz-kontrola {
+  background: #32574a;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #cce;
+  margin-bottom: 30px;
+}
+
+#izvoz-kontrola h2 {
+  font-size: 1.5rem;
+  color: #32574a;
+  margin-bottom: 10px;
+}
+
+#izvoz-kontrola label {
+  font-size: 1.1rem;
+  margin-right: 15px;
+}
+
+.btn-izvoz {
+  background-color: #32574a;
+  color: green;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  margin-right: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-izvoz:hover {
+  background-color: #009acb;
+}
+body {
+  background-color: #32574a;
+  color: red;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.izvoz-box {
+  background: green;
+  padding: 30px;
+  margin: 30px auto;
+  max-width: 700px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.izvoz-box h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+label.razred-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 18px;
+  color: #333;
+}
+
+button.izvoz-btn {
+  margin-top: 20px;
+  padding: 10px 25px;
+  font-size: 16px;
+  background-color: #00bfff;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button.izvoz-btn:hover {
+  background-color: #0099cc;
+}
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #66523c; /* blaga nebesko plava pozadina */
+  color: #111;
+}
+
+header {
+  background-color: #0288d1; /* tamnija plava */
+  color: white;
+  padding: 25px 20px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8em;
+}
+
+nav {
+  margin-top: 10px;
+}
+
+nav a {
+  color: #fff;
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover,
+nav a.active {
+  text-decoration: underline;
+}
+
+.container {
+  padding: 30px;
+  max-width: 1000px;
+  margin: 30px auto;
+  background-color: #060f5a; /* bijela kartica na plavoj pozadini */
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+details {
+  background-color: #e3f2fd;
+  padding: 15px;
+  border: 1px solid #90caf9;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+summary {
+  font-weight: bold;
+  font-size: 1.1em;
+  background-color: #1976d2;
+  color: white;
+  padding: 12px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  user-select: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background-color:	#587d4a;
+}
+
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+table th {
+  background-color: #bbdefb;
+  color: #111;
+}
+
+.izvoz-box {
+  background-color: #e3f2fd;
+  padding: 30px;
+  margin: 40px auto;
+  max-width: 1000px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.izvoz-btn {
+  background-color: #0288d1;
+  color: white;
+  font-weight: bold;
+  border: none;
+  padding: 12px 20px;
+  margin: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.izvoz-btn:hover {
+  background-color: 	#587d4a;
+}
+
+.razred-label {
+  display: inline-block;
+  margin: 10px 20px;
+  font-weight: bold;
+}
+
+footer {
+  background-color: 	#587d4a;
+  color: white;
+  text-align: center;
+  padding: 12px;
+  margin-top: 50px;
+}
+.auto-gen-box {
+  margin: 40px auto;
+  padding: 25px;
+  background: #0d1b2a;
+  color: white;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.5);
+}
+
+.auto-gen-box select,
+.auto-gen-box textarea,
+.auto-gen-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0 15px 0;
+  border-radius: 6px;
+  border: none;
+}
+
+.gen-btn {
+  background: #009dff;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.plan-blok {
+  background: #11253a;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+}
+
+#generator-prozor {
+  margin-top: 30px;
+}

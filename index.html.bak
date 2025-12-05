@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informatika AI – Početna</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <!-- Navigacija -->
+  <nav class="navbar">
+    <div class="logo">Informatika AI</div>
+    <ul class="nav-links">
+      <li><a href="ishodi.html">Ishodi</a></li>
+      
+
+
+      <li><a href="zadaci.html">Zadaci</a></li>
+      <li><a href="upload.html">Upload</a></li>
+      <li><a href="elvirchat.html">ElvirChat</a></li>
+    </ul>
+    <div id="clock"></div>
+  </nav>
+
+  <!-- Scroll traka - Radionica info -->
+  <div class="marquee">
+    <marquee behavior="scroll" direction="left" scrollamount="6">
+      📢 Radionice IKT u obrazovanju | Ministarstvo obrazovanja TK | Tuzla, 5. i 27. decembar 2025. | Voditelj: Elvir Čajić
+    </marquee>
+  </div>
+
+  <!-- Hero sekcija -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Od kurikuluma do kreativnosti</h1>
+      <p>Digitalna platforma za planiranje, izradu i izvođenje nastave informatike – uz pomoć umjetne inteligencije.</p>
+      <div class="btn-container">
+        <a href="ishodi.html" class="btn">📘 Ishodi</a>
+        <a href="planovi.html" class="btn secondary">📋 Godišnji planovi</a>
+      </div>
+      <div class="voditelj-info">
+        <strong>Elvir Čajić</strong> – voditelj radionice <em>„IKT u obrazovanju“</em>
+      </div>
+    </div>
+
+    <!-- Analitika desno -->
+    <div class="analytics-box">
+      <div class="analytic-item">
+        <span>📊 Prosječna tačnost</span>
+        <strong>82.4%</strong>
+      </div>
+      <div class="analytic-item">
+        <span>🧍‍♂️ Učešće učenika</span>
+        <strong>91%</strong>
+      </div>
+      <div class="analytic-item">
+        <span>🧠 Status plana</span>
+        <strong style="color: #00ffae;">Aktivan</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sekcija: opis -->
+  <section class="section dark">
+    <h2>Zašto Informatika AI?</h2>
+    <p>
+      Platforma koristi savremeni kurikulum i AI asistenciju za kreiranje nastavnih sadržaja, evaluaciju i organizaciju zadataka. Namijenjena je nastavnicima osnovnih škola (5–9. razred) u Tuzlanskom kantonu i šire.
+    </p>
+  </section>
+
+  <!-- Chat asistent -->
+  <div class="chatbox">
+    <div class="chat-header">🤖 Elvir AI — Virtualni asistent</div>
+    <div class="chat-body">
+      <p>Pozdrav! Ja sam Elvir AI, tvoj pomoćnik za ishode, planove i pripreme.<br>Postavi pitanje, i pomoći ću ti oko kurikuluma.</p>
+    </div>
+    <div class="chat-input">
+      <input type="text" placeholder="Postavi pitanje..." />
+      <button>Pošalji</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Elvir Čajić | Konferencija IKT u obrazovanju | Tuzla, 5.12. i 27.12.2025.
+  </footer>
+
+</body>
+</html>

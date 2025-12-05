@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <title>Zadaci – AI u nastavi</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .zadaci-kartice {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 10px;
+    }
+
+    .kartica {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      transition: 0.2s;
+    }
+
+    .kartica:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    }
+
+    .kartica h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      color: #2c3e50;
+    }
+
+    .unos-odgovora {
+      margin-top: 12px;
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .dugme-poslati {
+      margin-top: 10px;
+      background: #2c3e50;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .dugme-poslati:hover {
+      background: #1b2836;
+    }
+  </style>
+
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Zadaci</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Početna</a></li>
+      <li><a href="elvirchat.html">ElvirChat</a></li>
+    </ul>
+    <div id="clock"></div>
+  </nav>
+
+  <main class="section light">
+    <h2>Radni zadaci za učesnike</h2>
+    <p>Primjena umjetne inteligencije u planiranju i pripremi nastave</p>
+
+    <div class="zadaci-kartice">
+
+      <!-- ZADATAK 1 -->
+      <div class="kartica">
+        <h3>🧠 Zadatak 1: Napiši ishod učenja</h3>
+        <p>Upotrijebi ElvirChat AI i formuliši jasan ishod za čas informatike.</p>
+        <textarea class="unos-odgovora" placeholder="Ovamo upiši svoj ishod..."></textarea>
+        <button class="dugme-poslati">Pošalji odgovor</button>
+      </div>
+
+      <!-- ZADATAK 2 -->
+      <div class="kartica">
+        <h3>📄 Zadatak 2: Kreiraj nastavnu pripremu</h3>
+        <p>Koristi AI asistenta da napraviš strukturiranu pripremu za čas.</p>
+        <textarea class="unos-odgovora" placeholder="Upiši ličnu verziju pripreme..."></textarea>
+        <button class="dugme-poslati">Pošalji odgovor</button>
+      </div>
+
+      <!-- ZADATAK 3 -->
+      <div class="kartica">
+        <h3>🤖 Zadatak 3: Osmisli AI aktivnost</h3>
+        <p>U paru osmislite aktivnost koja uključuje AI alat.</p>
+        <textarea class="unos-odgovora" placeholder="Napiši svoju AI aktivnost..."></textarea>
+        <button class="dugme-poslati">Pošalji odgovor</button>
+      </div>
+
+      <!-- ZADATAK 4 -->
+      <div class="kartica">
+        <h3>📤 Zadatak 4: Izvoz pripreme</h3>
+        <p>Napravljenu pripremu izvezite u PDF i pošaljite putem forme.</p>
+        <textarea class="unos-odgovora" placeholder="Upiši šta si izvezao i poslao..."></textarea>
+        <button class="dugme-poslati">Pošalji odgovor</button>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Elvir Čajić | PlanPoint AI</p>
+  </footer>
+
+</body>
+</html>

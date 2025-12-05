@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <title>📤 Slanje zadatka – PlanPoint AI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f6fc;
+      padding: 40px;
+      text-align: center;
+    }
+
+    form {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 8px;
+      display: inline-block;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+    }
+
+    input, textarea, button {
+      margin-top: 15px;
+      display: block;
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      background-color: #3366cc;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #254a99;
+    }
+
+    h2 {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📤 Pošalji svoj zadatak</h2>
+  <p>Popuni formu i bit ćeš automatski preusmjeren na Google obrazac.</p>
+
+  <form id="forma-slanje">
+    <input type="text" id="ime" placeholder="Ime i prezime" required>
+    <textarea id="zadatak" rows="4" placeholder="Unesi kratak opis zadatka" required></textarea>
+    <button type="submit">Pošalji</button>
+  </form>
+
+  <script>
+    document.getElementById("forma-slanje").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const ime = encodeURIComponent(document.getElementById("ime").value.trim());
+      const zadatak = encodeURIComponent(document.getElementById("zadatak").value.trim());
+
+      // 🔁 ZAMIJENI OVE ENTRY ID-jeve TAČNIM IZ TVOJE GOOGLE FORME
+      const entryIme = "entry.1234567890";
+      const entryZadatak = "entry.0987654321";
+
+      const baseURL = "https://docs.google.com/forms/d/e/1FAIpQLSc6FTt-AK5dpIHNEjNCEaOpIlVTzCmf3tkrP0hS58SAD6TtIw/viewform";
+      const params = `?usp=pp_url&${entryIme}=${ime}&${entryZadatak}=${zadatak}`;
+
+      window.location.href = baseURL + params;
+    });
+  </script>
+
+</body>
+</html>

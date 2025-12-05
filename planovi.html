@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap">
+
+
+  <meta charset="UTF-8" />
+  <title>Nastavni planovi</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  
+</head>
+<body>
+<script>
+  function izveziOznacene() {
+    const checkboxes = document.querySelectorAll('.checkbox-plan:checked');
+    if (checkboxes.length === 0) {
+      alert("Označi barem jedan razred za izvoz.");
+      return;
+    }
+
+    checkboxes.forEach(cb => {
+      const razred = cb.value;
+      const section = document.querySelector(`section.godisnji-plan[data-razred="${razred}"]`);
+      if (section) {
+        html2pdf().from(section).set({
+          margin: 0.5,
+          filename: `Plan-${razred}razred.pdf`,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2 },
+          jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+        }).save();
+      }
+    });
+  }
+
+  function izveziSve() {
+    const sections = document.querySelectorAll('section.godisnji-plan');
+    if (sections.length === 0) {
+      alert("Nema planova za izvoz.");
+      return;
+    }
+
+    const wrapper = document.createElement('div');
+    sections.forEach(sec => wrapper.appendChild(sec.cloneNode(true)));
+
+    html2pdf().from(wrapper).set({
+      margin: 0.5,
+      filename: 'Svi-godisnji-planovi.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2 },
+      jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+    }).save();
+  }
+</script>
+
+  <header>
+    <h1>📘 Nastavni planovi za Informatiku (5–9. razred)</h1>
+    <nav>
+      <a href="index.html">Početna</a>
+      <a href="ishodi.html">Ishodi</a>
+      <a href="planovi.html" class="active">Planovi</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <p>Ovdje su prikazani mjesečni i godišnji planovi za svaki razred.</p>
+
+    <!-- Accordion za svaki razred -->
+    <section>
+      <details>
+        <summary>📘 5. razred – Planovi</summary>
+       <section class="godisnji-plan" data-razred="5">
+  <h2>📘 Godišnji plan za 5. razred</h2>
+
+  <h3>🗓️ Septembar</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Ishod</th>
+        <th>Aktivnost učenika</th>
+        <th>Aktivnost nastavnika</th>
+        <th>Sredstva / alati</th>
+        <th>Broj časova</th>
+        <th>Napomena</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Prepoznaje osnovne dijelove računara i njihove funkcije.</td>
+        <td>Posmatra slike/računare uživo, imenuje dijelove.</td>
+        <td>Predstavlja dijelove i njihovu svrhu.</td>
+        <td>Prezentacija, računar, miš, tastatura</td>
+        <td>2</td>
+        <td>Uvodna lekcija</td>
+      </tr>
+      <tr>
+        <td>Razlikuje ulazne i izlazne uređaje.</td>
+        <td>Grupno svrstava uređaje.</td>
+        <td>Vodi diskusiju, koristi kviz.</td>
+        <td>Smartboard, kahoot</td>
+        <td>1</td>
+        <td>Rad u paru</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Oktobar</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Ishod</th>
+        <th>Aktivnost učenika</th>
+        <th>Aktivnost nastavnika</th>
+        <th>Sredstva / alati</th>
+        <th>Broj časova</th>
+        <th>Napomena</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Opisuje osnovna pravila ponašanja u digitalnom okruženju.</td>
+        <td>Rješava zadatke iz bezbjednosti na internetu.</td>
+        <td>Vodi diskusiju o digitalnoj kulturi.</td>
+        <td>Plakat, prezentacija</td>
+        <td>2</td>
+        <td>Dan sigurnijeg interneta</td>
+      </tr>
+      <tr>
+        <td>Objašnjava svrhu korisničkog imena i lozinke.</td>
+        <td>Analizira primjere lozinki.</td>
+        <td>Vježba sa učenicima kreiranje lozinke.</td>
+        <td>Online alati (LastPass demo)</td>
+        <td>1</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Novembar</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Ishod</th>
+        <th>Aktivnost učenika</th>
+        <th>Aktivnost nastavnika</th>
+        <th>Sredstva / alati</th>
+        <th>Broj časova</th>
+        <th>Napomena</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Pokazuje osnovno korištenje tastature i miša.</td>
+        <td>Uči raspored tastera kroz igre.</td>
+        <td>Prati napredak i daje upute.</td>
+        <td>TypeTastic, Paint</td>
+        <td>2</td>
+        <td>Individualni rad</td>
+      </tr>
+      <tr>
+        <td>Koristi tastaturu za unos teksta.</td>
+        <td>Kuca diktirane rečenice.</td>
+        <td>Radi diktat s učenicima.</td>
+        <td>Notepad, MS Word</td>
+        <td>2</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Decembar</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Ishod</th>
+        <th>Aktivnost učenika</th>
+        <th>Aktivnost nastavnika</th>
+        <th>Sredstva / alati</th>
+        <th>Broj časova</th>
+        <th>Napomena</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Prepoznaje ikone i osnovne funkcije Word procesora.</td>
+        <td>Radi jednostavan zadatak uređivanja teksta.</td>
+        <td>Demonstrira korištenje MS Word-a.</td>
+        <td>MS Word, dokumenti</td>
+        <td>2</td>
+        <td>Printanje rada</td>
+      </tr>
+      <tr>
+        <td>Primjenjuje osnovne funkcije uređivanja teksta.</td>
+        <td>Formatira naslov, paragraf, sliku.</td>
+        <td>Daje zadatak o uređivanju.</td>
+        <td>MS Word</td>
+        <td>2</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Januar</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Ishod</th>
+        <th>Aktivnost učenika</th>
+        <th>Aktivnost nastavnika</th>
+        <th>Sredstva / alati</th>
+        <th>Broj časova</th>
+        <th>Napomena</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Objašnjava šta je računar i kako funkcioniše kao sistem.</td>
+        <td>Pravi mini dijagram dijelova računara.</td>
+        <td>Vodi učenike u analizi sistema.</td>
+        <td>Prezentacija</td>
+        <td>2</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Februar</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Ishod</th>
+        <th>Aktivnost učenika</th>
+        <th>Aktivnost nastavnika</th>
+        <th>Sredstva / alati</th>
+        <th>Broj časova</th>
+        <th>Napomena</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Kreira osnovni dijagram toka (algoritam).</td>
+        <td>Skicira algoritam svakodnevne radnje.</td>
+        <td>Vodi učenike u analiziranju koraka.</td>
+        <td>Tabla, papir</td>
+        <td>3</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Mart</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Ishod</th>
+        <th>Aktivnost učenika</th>
+        <th>Aktivnost nastavnika</th>
+        <th>Sredstva / alati</th>
+        <th>Broj časova</th>
+        <th>Napomena</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Razumije osnovne naredbe za programiranje u Scratch-u.</td>
+        <td>Kreira jednostavan program.</td>
+        <td>Demonstrira blokove i petlje.</td>
+        <td>Scratch online</td>
+        <td>4</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ April</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Ishod</th>
+        <th>Aktivnost učenika</th>
+        <th>Aktivnost nastavnika</th>
+        <th>Sredstva / alati</th>
+        <th>Broj časova</th>
+        <th>Napomena</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Kombinuje slike i tekst u dokumentu.</td>
+        <td>Pravi čestitku ili plakat.</td>
+        <td>Objašnjava raspored elemenata.</td>
+        <td>MS Word, Canva</td>
+        <td>3</td>
+        <td>Kreativna lekcija</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Maj</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Ishod</th>
+        <th>Aktivnost učenika</th>
+        <th>Aktivnost nastavnika</th>
+        <th>Sredstva / alati</th>
+        <th>Broj časova</th>
+        <th>Napomena</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Obnavlja naučeno kroz kviz ili projekt.</td>
+        <td>Radi samoevaluaciju znanja.</td>
+        <td>Organizuje kviz i evaluaciju.</td>
+        <td>Kahoot, prezentacija</td>
+        <td>2</td>
+        <td>Priprema za kraj</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Juni</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Ishod</th>
+      <th>Aktivnost učenika</th>
+      <th>Aktivnost nastavnika</th>
+      <th>Sredstva / alati</th>
+      <th>Broj časova</th>
+      <th>Napomena</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Predstavlja svoj rad drugima.</td>
+      <td>Drži mini prezentaciju.</td>
+      <td>Podstiče kreativnost i timski rad.</td>
+      <td>PowerPoint</td>
+      <td>3</td>
+      <td>Kraj godine</td>
+    </tr>
+    <tr>
+      <td>Evaluira vlastiti napredak i znanja.</td>
+      <td>Ispunjava refleksivni upitnik, diskutuje o iskustvu.</td>
+      <td>Analizira odgovore i daje povratnu informaciju.</td>
+      <td>Upitnik, diskusija</td>
+      <td>1</td>
+      <td>Završna evaluacija</td>
+    </tr>
+  </tbody>
+</table>
+</section>
+<div style="margin-top: 30px; padding: 15px; border-top: 2px solid #ccc;">
+  <h3>📊 Ukupan broj časova: <span style="color: green;">35</span></h3>
+  <p><strong>Napomena:</strong> Planiranje časova u skladu sa nastavnim planom i programom – ukupno 35 časova godišnje za predmet Informatika u 5. razredu.</p>
+</div>
+
+</section>
+<details>
+        <summary>📒 6. razred – Planovi</summary>
+        <section class="godisnji-plan" data-razred="6">
+  <h2>📘 Godišnji plan za 6. razred</h2>
+  <h3>🗓️ Septembar</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Ishod</th>
+        <th>Aktivnost učenika</th>
+        <th>Aktivnost nastavnika</th>
+        <th>Sredstva / alati</th>
+        <th>Broj časova</th>
+        <th>Napomena</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Objašnjava značaj operativnog sistema i osnovne funkcije.</td>
+        <td>Istražuje komponente OS-a, koristi osnovne funkcije.</td>
+        <td>Demonstrira rad OS-a, daje primjere.</td>
+        <td>Windows/Linux, prezentacija</td>
+        <td>2</td>
+        <td>Uvod u OS</td>
+      </tr>
+      <tr>
+        <td>Razlikuje osnovne vrste datoteka i fascikli.</td>
+        <td>Praktikuje kreiranje i organizaciju fascikli.</td>
+        <td>Demonstrira strukturu datotečnog sistema.</td>
+        <td>File Explorer</td>
+        <td>2</td>
+        <td>Praktični rad</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Oktobar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Razumije svrhu i rizike interneta.</td>
+        <td>Prepoznaje pouzdane izvore informacija.</td>
+        <td>Analizira lažne informacije, vodi diskusiju.</td>
+        <td>Web preglednik, edukativni video</td>
+        <td>2</td>
+        <td>Digitalna pismenost</td>
+      </tr>
+      <tr>
+        <td>Primjenjuje pravila sigurnog ponašanja na internetu.</td>
+        <td>Kreira plakat o sigurnosti.</td>
+        <td>Organizuje radionicu.</td>
+        <td>Canva, papir</td>
+        <td>2</td>
+        <td>Dan sigurnijeg interneta</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Novembar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Koristi alate za unos, uređivanje i čuvanje teksta.</td>
+        <td>Uređuje sadržaj u Word procesoru.</td>
+        <td>Prikazuje napredne funkcije: tablice, slike.</td>
+        <td>MS Word, LibreOffice Writer</td>
+        <td>3</td>
+        <td>Radni dokumenti</td>
+      </tr>
+      <tr>
+        <td>Prepoznaje razlike između formata datoteka.</td>
+        <td>Eksperimentiše sa različitim ekstenzijama.</td>
+        <td>Objašnjava primjenu svakog formata.</td>
+        <td>Word, PDF, TXT</td>
+        <td>1</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Decembar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Koristi osnovne alate za prezentaciju sadržaja.</td>
+        <td>Priprema ličnu prezentaciju.</td>
+        <td>Prikazuje slajdove i vodi učenike korak po korak.</td>
+        <td>PowerPoint, Google Slides</td>
+        <td>3</td>
+        <td>Vježba govora</td>
+      </tr>
+      <tr>
+        <td>Primjenjuje principe dobrog dizajna u prezentaciji.</td>
+        <td>Dodaje slike, animacije i grafike.</td>
+        <td>Pokazuje primjere dobrih i loših prezentacija.</td>
+        <td>Video primjeri</td>
+        <td>1</td>
+        <td>Kreativni zadatak</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Januar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Opisuje ulogu digitalnih uređaja u svakodnevnom životu.</td>
+        <td>Istražuje uređaje u kući/školi.</td>
+        <td>Inicira diskusiju o automatizaciji.</td>
+        <td>Infografike, prezentacija</td>
+        <td>2</td>
+        <td>Interdisciplinarna lekcija</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Februar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Kreira dijagram toka za rješavanje problema.</td>
+        <td>Crta algoritme na papiru.</td>
+        <td>Pomaže u strukturiranju koraka.</td>
+        <td>Lucidchart, papir</td>
+        <td>2</td>
+        <td>Osnove programiranja</td>
+      </tr>
+      <tr>
+        <td>Razlikuje vrste petlji i grana u algoritmu.</td>
+        <td>Rješava primjere zadataka.</td>
+        <td>Analizira logiku s učenicima.</td>
+        <td>Tabla, prezentacija</td>
+        <td>2</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Mart</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Razumije osnovne koncepte programiranja.</td>
+        <td>Kodira jednostavne primjere u Scratchu.</td>
+        <td>Demonstrira funkcije i promjenljive.</td>
+        <td>Scratch online</td>
+        <td>4</td>
+        <td>Rad u parovima</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ April</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Razvija jednostavan interaktivni projekat.</td>
+        <td>Grupno kreira kviz ili priču.</td>
+        <td>Pomaže u logici i povezivanju blokova.</td>
+        <td>Scratch</td>
+        <td>3</td>
+        <td>Mini projekat</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Maj</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Analizira svoj rad i daje prijedloge za poboljšanje.</td>
+        <td>Ispunjava evaluaciju i diskutuje.</td>
+        <td>Vodi refleksivnu diskusiju.</td>
+        <td>Google Forms, PDF</td>
+        <td>2</td>
+        <td>Samoevaluacija</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Juni</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Predstavlja završni projekt pred razredom.</td>
+        <td>Održava mini prezentaciju.</td>
+        <td>Procjenjuje i daje povratnu informaciju.</td>
+        <td>Projektor, laptop</td>
+        <td>2</td>
+        <td>Završna prezentacija</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top: 30px; padding: 15px; border-top: 2px solid #ccc;">
+    <h3>📊 Ukupan broj časova: <span style="color: green;">35</span></h3>
+    <p><strong>Napomena:</strong> Plan je usklađen sa nastavnim planom i programom za 6. razred. Obuhvata ukupno 35 časova godišnje.</p>
+  </div>
+</section>
+
+      </details>
+
+      <details>
+        <summary>📙 7. razred – Planovi</summary>
+<section class="godisnji-plan" data-razred="7">
+  <h2>📘 Godišnji plan za 7. razred</h2>
+    
+
+  <h3>🗓️ Septembar</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Ishod</th>
+        <th>Aktivnost učenika</th>
+        <th>Aktivnost nastavnika</th>
+        <th>Sredstva / alati</th>
+        <th>Broj časova</th>
+        <th>Napomena</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Razumije svrhu operativnog sistema i osnovne servise.</td>
+        <td>Analizira funkcije OS-a kroz simulaciju.</td>
+        <td>Prikazuje rad OS-a, objašnjava servise.</td>
+        <td>Windows/Linux, virtualna mašina</td>
+        <td>2</td>
+        <td>Uvodni pregled</td>
+      </tr>
+      <tr>
+        <td>Upravlja datotekama i direktorijima.</td>
+        <td>Kreira strukturu direktorija i koristi prečice.</td>
+        <td>Vodi praktične vježbe.</td>
+        <td>File Explorer, terminal</td>
+        <td>2</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Oktobar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Prepoznaje rizike digitalnog identiteta.</td>
+        <td>Analizira primjere krađe identiteta.</td>
+        <td>Vodi diskusiju o ličnim podacima.</td>
+        <td>Internet, video primjeri</td>
+        <td>2</td>
+        <td>Digitalna sigurnost</td>
+      </tr>
+      <tr>
+        <td>Primjenjuje pravila online komunikacije.</td>
+        <td>Simulira online komunikaciju i reaguje na primjer bullyinga.</td>
+        <td>Moderira diskusiju i ulogu učesnika.</td>
+        <td>Padlet, Zoom</td>
+        <td>2</td>
+        <td>Socijalne mreže</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Novembar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Koristi napredne funkcije Word procesora.</td>
+        <td>Priprema složenije dokumente sa zaglavljima, fusnotama.</td>
+        <td>Vodi kroz korake formatiranja i uređivanja.</td>
+        <td>MS Word</td>
+        <td>3</td>
+        <td>Napredna obrada teksta</td>
+      </tr>
+      <tr>
+        <td>Razlikuje vrste alata za obradu teksta.</td>
+        <td>Upoređuje online i lokalne alate.</td>
+        <td>Demonstrira prednosti i mane.</td>
+        <td>Google Docs, Word</td>
+        <td>1</td>
+        <td>Uporedna analiza</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Decembar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Kreira multimedijalne prezentacije.</td>
+        <td>Priprema prezentaciju sa zvukom i videom.</td>
+        <td>Pomaže u kreiranju sadržaja.</td>
+        <td>PowerPoint, Canva</td>
+        <td>3</td>
+        <td>Multimedija</td>
+      </tr>
+      <tr>
+        <td>Primjenjuje pravila dizajna slajdova.</td>
+        <td>Ispravlja postojeće prezentacije prema principima dizajna.</td>
+        <td>Analizira prezentacije i daje feedback.</td>
+        <td>Prikaz primjera</td>
+        <td>1</td>
+        <td>Kritička analiza</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Januar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Razlikuje pojam hardver vs. softver.</td>
+        <td>Klasifikuje primjere iz svakodnevnog života.</td>
+        <td>Vodi diskusiju uz podršku prezentacije.</td>
+        <td>Infografika, tabla</td>
+        <td>2</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Februar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Kreira algoritam za rješavanje problema.</td>
+        <td>Crta dijagram toka na papiru.</td>
+        <td>Analizira rješenja sa razredom.</td>
+        <td>Tabla, papir</td>
+        <td>2</td>
+        <td>Programska logika</td>
+      </tr>
+      <tr>
+        <td>Razumije strukturu “ako-onda” uslova.</td>
+        <td>Rješava problemske zadatke sa grananjem.</td>
+        <td>Vodi učenike kroz zadatke.</td>
+        <td>Scratch, kviz</td>
+        <td>2</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Mart</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Programira interaktivne elemente koristeći Scratch.</td>
+        <td>Kreira igricu sa komandama i likovima.</td>
+        <td>Pokazuje primjer, pomaže kod grešaka.</td>
+        <td>Scratch online</td>
+        <td>4</td>
+        <td>Rad na projektu</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ April</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Razvija timski digitalni projekt.</td>
+        <td>Radi u grupama, dijeli zadatke.</td>
+        <td>Koordinira i pruža tehničku pomoć.</td>
+        <td>MS Teams, GitHub</td>
+        <td>3</td>
+        <td>Kooperativno učenje</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Maj</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Procjenjuje sopstveni rad i doprinos grupi.</td>
+        <td>Ispunjava refleksivni upitnik.</td>
+        <td>Razgovara s učenicima pojedinačno.</td>
+        <td>Online forma, PDF</td>
+        <td>2</td>
+        <td>Evaluacija</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Juni</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Predstavlja završni projekt javno.</td>
+        <td>Organizuje izlaganje za drugu publiku.</td>
+        <td>Vodi diskusiju, komentariše.</td>
+        <td>Projektor, plakat</td>
+        <td>2</td>
+        <td>Dan škole</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top: 30px; padding: 15px; border-top: 2px solid #ccc;">
+    <h3>📊 Ukupan broj časova: <span style="color: green;">35</span></h3>
+    <p><strong>Napomena:</strong> Plan u potpunosti obuhvata 35 časova godišnje za 7. razred prema nastavnom planu.</p>
+  </div>
+</section>
+
+      </details>
+
+      <details>
+        <summary>📕 8. razred – Planovi</summary>
+       <section class="godisnji-plan" data-razred="8">
+  <h2>📘 Godišnji plan za 8. razred</h2>
+
+  <h3>🗓️ Septembar</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Ishod</th>
+        <th>Aktivnost učenika</th>
+        <th>Aktivnost nastavnika</th>
+        <th>Sredstva / alati</th>
+        <th>Broj časova</th>
+        <th>Napomena</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Objašnjava strukturu računarskih mreža.</td>
+        <td>Skicira dijagrame lokalnih mreža.</td>
+        <td>Demonstrira LAN i WAN koncepte.</td>
+        <td>Prezentacija, video</td>
+        <td>2</td>
+        <td>Uvod u mreže</td>
+      </tr>
+      <tr>
+        <td>Prepoznaje vrste internet konekcije.</td>
+        <td>Istražuje i poredi opcije pristupa.</td>
+        <td>Objašnjava prednosti i rizike.</td>
+        <td>Infografika, kviz</td>
+        <td>2</td>
+        <td>Siguran pristup</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Oktobar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Razlikuje web pretraživače i tražilice.</td>
+        <td>Upoređuje rezultate različitih tražilica.</td>
+        <td>Vodi diskusiju i analizu.</td>
+        <td>Google, DuckDuckGo, Bing</td>
+        <td>2</td>
+        <td>Kritičko pretraživanje</td>
+      </tr>
+      <tr>
+        <td>Evaluira informacije sa interneta.</td>
+        <td>Provjerava izvore i otkriva dezinformacije.</td>
+        <td>Daje alate za verifikaciju.</td>
+        <td>Fact-check alati</td>
+        <td>2</td>
+        <td>Medijska pismenost</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Novembar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Objašnjava osnovne principe baze podataka.</td>
+        <td>Kreira jednostavnu tabelu u softveru za baze.</td>
+        <td>Pokazuje unos i filtriranje podataka.</td>
+        <td>LibreOffice Base / Access</td>
+        <td>3</td>
+        <td>Osnove baza</td>
+      </tr>
+      <tr>
+        <td>Razlikuje polja i zapise u tabeli.</td>
+        <td>Analizira strukturu tabele.</td>
+        <td>Postavlja pitanja, vodi kroz upite.</td>
+        <td>DBMS alati</td>
+        <td>1</td>
+        <td>Struktura baze</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Decembar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Kreira upit za pretragu u bazi podataka.</td>
+        <td>Formuliše SQL naredbe.</td>
+        <td>Demonstrira SELECT, WHERE.</td>
+        <td>phpMyAdmin, SQLite</td>
+        <td>3</td>
+        <td>Osnove SQL-a</td>
+      </tr>
+      <tr>
+        <td>Analizira rezultate upita.</td>
+        <td>Upoređuje razlike u upitima.</td>
+        <td>Daje povratne informacije.</td>
+        <td>Online SQL alati</td>
+        <td>1</td>
+        <td>Praktična primjena</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Januar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Prepoznaje vrste softvera otvorenog koda.</td>
+        <td>Upoređuje vlasnički i otvoreni softver.</td>
+        <td>Diskutuje o prednostima FLOSS-a.</td>
+        <td>Linux, GIMP, LibreOffice</td>
+        <td>2</td>
+        <td>Etika i softver</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Februar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Kreira plan razvoja aplikacije.</td>
+        <td>Skicira interfejs i funkcionalnosti.</td>
+        <td>Objašnjava faze razvoja.</td>
+        <td>Draw.io, Canva</td>
+        <td>2</td>
+        <td>Uvod u razvoj softvera</td>
+      </tr>
+      <tr>
+        <td>Analizira korisnički interfejs.</td>
+        <td>Testira prototip i komentariše.</td>
+        <td>Objašnjava UI/UX principe.</td>
+        <td>Prototip alati</td>
+        <td>2</td>
+        <td>Analiza dizajna</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Mart</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Razvija jednostavnu web stranicu.</td>
+        <td>Piše HTML i CSS kod.</td>
+        <td>Vodi kroz osnovne tagove i stilove.</td>
+        <td>VS Code, preglednik</td>
+        <td>4</td>
+        <td>Front-end razvoj</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ April</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Unosi interaktivnost pomoću JavaScript-a.</td>
+        <td>Kreira jednostavne skripte.</td>
+        <td>Objašnjava DOM manipulaciju.</td>
+        <td>JSFiddle, preglednik</td>
+        <td>3</td>
+        <td>Programiranje front-enda</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Maj</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Predstavlja svoj web projekat.</td>
+        <td>Priprema demo prezentaciju.</td>
+        <td>Evaluira funkcionalnost.</td>
+        <td>Projektor, HTML stranica</td>
+        <td>2</td>
+        <td>Završni rad</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Juni</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Procjenjuje vlastiti napredak kroz samoevaluaciju.</td>
+        <td>Ispunjava upitnik i učestvuje u diskusiji.</td>
+        <td>Omogućava refleksiju učenika.</td>
+        <td>Online forma</td>
+        <td>2</td>
+        <td>Kraj godine</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top: 30px; padding: 15px; border-top: 2px solid #ccc;">
+    <h3>📊 Ukupan broj časova: <span style="color: green;">35</span></h3>
+    <p><strong>Napomena:</strong> Plan je u skladu sa godišnjim fondom za 8. razred – 35 časova.</p>
+  </div>
+</section>
+
+      </details>
+
+      <details>
+        <summary>📒 9. razred – Planovi</summary>
+       <section class="godisnji-plan" data-razred="9">
+  <h2>📘 Godišnji plan za 6. razred</h2>
+
+  <h3>🗓️ Septembar</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Ishod</th>
+        <th>Aktivnost učenika</th>
+        <th>Aktivnost nastavnika</th>
+        <th>Sredstva / alati</th>
+        <th>Broj časova</th>
+        <th>Napomena</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Objašnjava strukturu informacijskog sistema.</td>
+        <td>Analizira komponente IS-a kroz primjere.</td>
+        <td>Predstavlja dijagrame i slučajeve upotrebe.</td>
+        <td>Prezentacija, dijagram</td>
+        <td>2</td>
+        <td>Uvod u IS</td>
+      </tr>
+      <tr>
+        <td>Razlikuje vrste informacijskih sistema.</td>
+        <td>Upoređuje poslovni i obrazovni IS.</td>
+        <td>Vodi analizu i poređenje.</td>
+        <td>Grafički prikaz</td>
+        <td>2</td>
+        <td>Diskusija</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Oktobar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Razumije princip relacijskih baza podataka.</td>
+        <td>Kreira povezane tabele u softveru za baze.</td>
+        <td>Objašnjava relacije 1:1, 1:N.</td>
+        <td>MySQL, ERD alati</td>
+        <td>3</td>
+        <td>ER modeliranje</td>
+      </tr>
+      <tr>
+        <td>Piše osnovne SQL upite za spajanje tabela.</td>
+        <td>Primjenjuje JOIN naredbe.</td>
+        <td>Daje zadatke za upite i analize.</td>
+        <td>phpMyAdmin, SQL editor</td>
+        <td>2</td>
+        <td>Relacije</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Novembar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Razlikuje vrste programskih jezika.</td>
+        <td>Kategorizuje jezike po namjeni.</td>
+        <td>Prikazuje primjere i sintaksu.</td>
+        <td>Python, JS, HTML</td>
+        <td>2</td>
+        <td>Pregled jezika</td>
+      </tr>
+      <tr>
+        <td>Primjenjuje osnovne strukture u programiranju.</td>
+        <td>Piše jednostavne programe s petljama.</td>
+        <td>Vodi kroz primjere i vježbe.</td>
+        <td>Python, repl.it</td>
+        <td>2</td>
+        <td>Logičko razmišljanje</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Decembar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Kreira funkcije u programskom jeziku.</td>
+        <td>Organizuje kod u blokove.</td>
+        <td>Objašnjava parametre i povratne vrijednosti.</td>
+        <td>Python, IDLE</td>
+        <td>3</td>
+        <td>Modularno programiranje</td>
+      </tr>
+      <tr>
+        <td>Koristi biblioteke u rješenju problema.</td>
+        <td>Istražuje module i koristi ih u kodu.</td>
+        <td>Prikazuje osnovne module i sintaksu.</td>
+        <td>Python - math, random</td>
+        <td>1</td>
+        <td>Praktična primjena</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Januar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Analizira složenost algoritama.</td>
+        <td>Upoređuje metode sortiranja i pretrage.</td>
+        <td>Vodi učenike kroz primjere (bubble, binary search).</td>
+        <td>Python, pseudokod</td>
+        <td>3</td>
+        <td>Osnovni algoritmi</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Februar</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Kreira interaktivne aplikacije s korisničkim unosom.</td>
+        <td>Piše programe sa input/output funkcijama.</td>
+        <td>Pomaže u rješavanju grešaka.</td>
+        <td>Python, konzola</td>
+        <td>3</td>
+        <td>Praktični rad</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Mart</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Razvija završni projekat.</td>
+        <td>Planira, programira i testira rješenje.</td>
+        <td>Mentoriše projekat od ideje do finala.</td>
+        <td>VS Code, GitHub</td>
+        <td>4</td>
+        <td>Samostalni rad</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ April</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Prezentira projekat pred razredom.</td>
+        <td>Demonstrira funkcionalnosti i odgovara na pitanja.</td>
+        <td>Organizuje evaluaciju.</td>
+        <td>Prezentacija, video</td>
+        <td>2</td>
+        <td>Evaluacija i refleksija</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Maj</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Diskutuje o ulozi AI i tehnologije u društvu.</td>
+        <td>Učestvuje u debati o prednostima i rizicima.</td>
+        <td>Prikazuje primjere AI u svakodnevnom životu.</td>
+        <td>Video materijali, prezentacije</td>
+        <td>2</td>
+        <td>Etika i budućnost IT</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Juni</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Sprovodi samoevaluaciju i daje osvrt na školsku godinu.</td>
+        <td>Ispunjava evaluacijski upitnik, vodi dnevnik refleksije.</td>
+        <td>Sumira napredak učenika.</td>
+        <td>Online formular</td>
+        <td>2</td>
+        <td>Zatvaranje godine</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top: 30px; padding: 15px; border-top: 2px solid #ccc;">
+    <h3>📊 Ukupan broj časova: <span style="color: green;">35</span></h3>
+    <p><strong>Napomena:</strong> Plan je precizno usklađen s nastavnim planom i programom za 9. razred – ukupno 35 časova godišnje.</p>
+  </div>
+</section>
+
+      </details>
+    </section>
+
+    <section class="mt">
+      <h3>📤 Učitaj svoj plan</h3>
+      <p>Možete dodati vlastite planove (PDF, DOC, tekst) i dijeliti ih s drugima:</p>
+      <a href="https://forms.gle/F1jNW9g88YLeQPxW8" target="_blank" class="btn">📎 Pošalji plan (Google forma)</a>
+    </section>
+
+  </main>
+<section class="izvoz-box">
+  <h2>📤 Izvoz godišnjih planova</h2>
+  <p>Označi razrede koje želiš izvesti u PDF:</p>
+
+  <label class="razred-label"><input type="checkbox" class="checkbox-plan" value="5"> 5. razred</label>
+  <label class="razred-label"><input type="checkbox" class="checkbox-plan" value="6"> 6. razred</label>
+  <label class="razred-label"><input type="checkbox" class="checkbox-plan" value="7"> 7. razred</label>
+  <label class="razred-label"><input type="checkbox" class="checkbox-plan" value="8"> 8. razred</label>
+  <label class="razred-label"><input type="checkbox" class="checkbox-plan" value="9"> 9. razred</label>
+
+  <button class="izvoz-btn" onclick="izveziOznacene()">📁 Izvezi označene planove u PDF</button>
+  <button class="izvoz-btn" onclick="izveziSve()">🗂 Izvezi SVE planove u jedan PDF</button>
+</section>
+
+<section class="generator-godisnji">
+  <h2>📅 Automatski godišnji program po mjesecima</h2>
+
+  <form id="form-generatora">
+    <label>Ime nastavnika:
+      <input type="text" id="ime-nastavnika" placeholder="Unesi ime i prezime" required>
+    </label>
+
+    <label>Razred:
+      <select id="odabrani-razred">
+        <option value="5">5. razred</option>
+        <option value="6">6. razred</option>
+        <option value="7">7. razred</option>
+        <option value="8">8. razred</option>
+        <option value="9">9. razred</option>
+      </select>
+    </label>
+
+    <button type="button" onclick="generisiGodisnjiProgram()">✨ Generiši godišnji program</button>
+  </form>
+
+  <button type="button" onclick="izveziPlanPDF()" class="btn-pdf" style="margin-top:15px;">🖨 Izvezi u PDF</button>
+
+  <div id="rezultat-programa" style="margin-top: 30px;"></div>
+</section>
+
+<!-- JS PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+// ---------------- BAZA JEDINICA ------------------
+const jedinice = {
+  5: {
+    "Septembar": [
+      { tema: "Uvod u informatiku", ishod: "Prepoznaje osnovne dijelove računara", casova: 2 },
+      { tema: "Dijelovi računara", ishod: "Razlikuje ulazne i izlazne uređaje", casova: 2 }
+    ],
+    "Oktobar": [
+      { tema: "Rad s tastaturom", ishod: "Koristi tastaturu za unos teksta", casova: 3 }
+    ],
+    "Novembar": [
+      { tema: "Rad s mišem i Paint-om", ishod: "Kreira crteže korištenjem miša", casova: 3 }
+    ],
+    "Decembar": [
+      { tema: "Uvod u Word", ishod: "Prepoznaje osnovne funkcije Word-a", casova: 3 }
+    ],
+    "Januar": [
+      { tema: "Formatiranje teksta", ishod: "Primjenjuje osnovne funkcije uređivanja", casova: 3 }
+    ],
+    "Februar": [
+      { tema: "Sigurnost na internetu", ishod: "Opisuje pravila ponašanja na mreži", casova: 3 }
+    ],
+    "Mart": [
+      { tema: "Digitalna komunikacija", ishod: "Koristi e-mail i osnovne online alate", casova: 4 }
+    ],
+    "April": [
+      { tema: "Kreiranje prezentacija", ishod: "Kombinuje slike i tekst", casova: 4 }
+    ],
+    "Maj": [
+      { tema: "Ponavljanje i vježbe", ishod: "Samostalno kreira dokument", casova: 4 }
+    ],
+    "Juni": [
+      { tema: "Prezentacija projekata", ishod: "Predstavlja svoj rad drugima", casova: 4 }
+    ]
+  },
+
+  6: {
+    "Septembar": [
+      { tema: "Računarske mreže, LAN/WAN, Uvod u internet", ishod: "Razlikuje vrste računarskih mreža, Identifikuje elemente mrežne strukture", casova: 2 },
+      { tema: "Internet servisi, Cloud alati, Pretraga informacija", ishod: "Objašnjava osnovne servise interneta, Efikasno pretražuje informacije", casova: 2 }
+    ],
+    "Oktobar": [
+      { tema: "Elektronska komunikacija, E-mail i online bonton", ishod: "Koristi e-mail u formalne svrhe, Poštuje pravila online komunikacije", casova: 3 }
+    ],
+    "Novembar": [
+      { tema: "Google dokumenti, Kolaboracija online", ishod: "Uređuje dokumente online, Sarađuje sa drugima na istom dokumentu", casova: 3 }
+    ],
+    "Decembar": [
+      { tema: "Osnove obrade podataka, Vrste podataka", ishod: "Objašnjava vrste podatka, Razlikuje podatke po tipu", casova: 3 }
+    ],
+    "Januar": [
+      { tema: "Tabele i grafikoni", ishod: "Kreira grafikone i analizira podatke", casova: 3 }
+    ],
+    "Februar": [
+      { tema: "Excel – formule i obrada podataka", ishod: "Koristi osnovne funkcije i formule", casova: 3 }
+    ],
+    "Mart": [
+      { tema: "Analiza anketa u Google Forms", ishod: "Pravi i analizira anketu", casova: 4 }
+    ],
+    "April": [
+      { tema: "Kviz znanja – Kahoot", ishod: "Učestvuje u digitalnoj evaluaciji", casova: 4 }
+    ],
+    "Maj": [
+      { tema: "Završni projekti", ishod: "Prezentuje završni rad", casova: 4 }
+    ],
+    "Juni": [
+      { tema: "Refleksija i evaluacija", ishod: "Analizira svoje rezultate", casova: 4 }
+    ]
+  },
+
+  7: {
+    "Septembar": [
+      { tema: "Uvod u programiranje i Scratch", ishod: "Razlikuje programske jezike", casova: 2 },
+      { tema: "Scratch – osnovni blokovi", ishod: "Kreira jednostavan program", casova: 2 }
+    ],
+    "Oktobar": [
+      { tema: "Petlje i uslovi", ishod: "Koristi if-else i petlje", casova: 3 }
+    ],
+    "Novembar": [
+      { tema: "Scratch – varijable i poruke", ishod: "Koristi varijable u programu", casova: 3 }
+    ],
+    "Decembar": [
+      { tema: "Timski projekat", ishod: "Sarađuje u grupnom radu", casova: 3 }
+    ],
+    "Januar": [
+      { tema: "Analiza i evaluacija koda", ishod: "Traži i ispravlja greške", casova: 3 }
+    ],
+    "Februar": [
+      { tema: "Logičke i programske igre", ishod: "Razvija logičku igru", casova: 3 }
+    ],
+    "Mart": [
+      { tema: "Testiranje i debugging", ishod: "Testira projekte i ispravlja greške", casova: 4 }
+    ],
+    "April": [
+      { tema: "Programiranje i matematika", ishod: "Modelira matematičke probleme", casova: 4 }
+    ],
+    "Maj": [
+      { tema: "Završni projekti", ishod: "Samostalno kreira projekat", casova: 4 }
+    ],
+    "Juni": [
+      { tema: "Peer review", ishod: "Evaluira rad kolega", casova: 4 }
+    ]
+  },
+
+  8: {
+    "Septembar": [
+      { tema: "HTML osnove", ishod: "Kreira osnovnu HTML stranicu", casova: 2 },
+      { tema: "Tekstualni elementi", ishod: "Koristi naslove, paragrafe i liste", casova: 2 }
+    ],
+    "Oktobar": [
+      { tema: "CSS osnove", ishod: "Dodaje stil elementima", casova: 3 }
+    ],
+    "Novembar": [
+      { tema: "Pozicioniranje i layout", ishod: "Koristi box-model", casova: 3 }
+    ],
+    "Decembar": [
+      { tema: "Multimedija", ishod: "Umeće slike, audio i video", casova: 3 }
+    ],
+    "Januar": [
+      { tema: "Navigacija i linkovi", ishod: "Kreira navigaciju", casova: 3 }
+    ],
+    "Februar": [
+      { tema: "HTML forme", ishod: "Kreira formu za unos podataka", casova: 3 }
+    ],
+    "Mart": [
+      { tema: "JavaScript osnove", ishod: "Kreira jednostavne funkcije", casova: 4 }
+    ],
+    "April": [
+      { tema: "Responsivni dizajn", ishod: "Prilagođava stranicu uređajima", casova: 4 }
+    ],
+    "Maj": [
+      { tema: "Web projekat – lična stranica", ishod: "Razvija portfolio stranicu", casova: 4 }
+    ],
+    "Juni": [
+      { tema: "Prezentacija projekta", ishod: "Prezentuje web stranicu", casova: 4 }
+    ]
+  },
+
+  9: {
+    "Septembar": [
+      { tema: "Uvod u Python", ishod: "Razumije osnovne naredbe", casova: 2 },
+      { tema: "Varijable i tipovi podataka", ishod: "Deklariše i koristi varijable", casova: 2 }
+    ],
+    "Oktobar": [
+      { tema: "Grananje u Pythonu", ishod: "Implementira uslove", casova: 3 }
+    ],
+    "Novembar": [
+      { tema: "Petlje", ishod: "Piše for/while petlje", casova: 3 }
+    ],
+    "Decembar": [
+      { tema: "Funkcije", ishod: "Piše vlastite funkcije", casova: 3 }
+    ],
+    "Januar": [
+      { tema: "Stringovi", ishod: "Manipuliše tekstom", casova: 3 }
+    ],
+    "Februar": [
+      { tema: "Liste", ishod: "Koristi liste i kolekcije", casova: 3 }
+    ],
+    "Mart": [
+      { tema: "Algoritamski problemi", ishod: "Rješava problemske zadatke", casova: 4 }
+    ],
+    "April": [
+      { tema: "Matematički zadaci u Pythonu", ishod: "Primjenjuje Python za računanja", casova: 4 }
+    ],
+    "Maj": [
+      { tema: "Završni projekat", ishod: "Kreira mini aplikaciju", casova: 4 }
+    ],
+    "Juni": [
+      { tema: "Peer review", ishod: "Evaluira tuđe projekte", casova: 4 }
+    ]
+  }
+};
+
+// ---------- GENERATOR GODIŠNJEG PROGRAMA ----------
+function generisiGodisnjiProgram() {
+  const nastavnik = document.getElementById("ime-nastavnika").value.trim();
+  const razred = document.getElementById("odabrani-razred").value;
+
+  if (!nastavnik) {
+    alert("Unesi ime nastavnika.");
+    return;
+  }
+
+  const plan = jedinice[razred];
+
+  let html = `<h3>📘 Godišnji program – ${razred}. razred</h3>`;
+  html += `<p><strong>Nastavnik:</strong> ${nastavnik}</p>`;
+
+  let ukupno = 0;
+
+  for (const mjesec in plan) {
+    html += `<h4>🗓️ ${mjesec}</h4>`;
+    html += `<table border="1" cellpadding="6" cellspacing="0"><thead><tr>
+      <th>Nastavna jedinica</th>
+      <th>Ishod</th>
+      <th>Broj časova</th>
+    </tr></thead><tbody>`;
+
+    plan[mjesec].forEach(j => {
+      html += `
+        <tr>
+          <td>${j.tema}</td>
+          <td>${j.ishod}</td>
+          <td>${j.casova}</td>
+        </tr>`;
+      ukupno += j.casova;
+    });
+
+    html += `</tbody></table>`;
+  }
+
+  html += `<p><strong>Ukupno časova:</strong> ${ukupno}</p>`;
+
+  document.getElementById("rezultat-programa").innerHTML = html;
+}
+
+// ---------- IZVOZ U PDF ----------
+async function izveziPlanPDF() {
+  const element = document.getElementById("rezultat-programa");
+  if (!element.innerText.trim()) {
+    alert("Prvo generiši plan!");
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+
+  const linije = element.innerText.split("\n");
+
+  let y = 10;
+  doc.setFont("Times", "Normal");
+  doc.setFontSize(12);
+
+  linije.forEach(line => {
+    if (y > 280) {
+      doc.addPage();
+      y = 10;
+    }
+    doc.text(line, 10, y);
+    y += 7;
+  });
+
+  doc.save("godisnji-plan.pdf");
+}
+</script>
+
+
+  <footer>
+    <p>Elvir Čajić – Radionica “IKT u obrazovanju” | Tuzla, 2025.</p>
+  </footer>
+
+</body>
+</html>

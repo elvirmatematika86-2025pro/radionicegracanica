@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <title>ElvirChat AI – Asistent za nastavnike</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="elvirchat.js"></script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">ElvirChat AI</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Početna</a></li>
+      <li><a href="zadaci.html">Zadaci</a></li>
+      <li><a href="upload.html">Upload</a></li>
+    </ul>
+    <div id="clock"></div>
+  </nav>
+
+  <main class="section light">
+    <h2>Vaš AI asistent za nastavne pripreme</h2>
+    <div id="chat-box" style="max-width:700px; margin:auto; padding:20px; background:#f9f9f9; border-radius:8px; min-height:300px;"></div>
+
+    <div style="display:flex; gap:10px; max-width:700px; margin:20px auto;">
+      <input type="text" id="user-input" placeholder="Unesite pitanje..." style="flex:1; padding:10px;">
+      <button onclick="sendMessage()" class="btn">Pošalji</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Elvir Čajić | ElvirChat AI</p>
+  </footer>
+
+</body>
+</html>

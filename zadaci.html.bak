@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <title>Zadaci – AI u nastavi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Zadaci</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Početna</a></li>
+      <li><a href="elvirchat.html">ElvirChat</a></li>
+    </ul>
+    <div id="clock"></div>
+  </nav>
+
+  <main class="section light">
+    <h2>Radni zadaci za učesnike</h2>
+    <p>Primjena umjetne inteligencije u planiranju i pripremi nastave</p>
+
+    <ul style="max-width: 700px; margin:auto; text-align:left; line-height:1.8;">
+      <li>🧠 Napiši ishod za čas informatike koristeći AI pomoć</li>
+      <li>📄 Napravi nastavnu pripremu pomoću ElvirChat AI</li>
+      <li>🤖 Osmisli AI aktivnost u paru ili grupi</li>
+      <li>📤 Izvezi pripremu u PDF i pošalji je putem forme</li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Elvir Čajić | PlanPoint AI</p>
+  </footer>
+
+</body>
+</html>
